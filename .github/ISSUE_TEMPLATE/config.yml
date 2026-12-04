@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security issue
+    url: https://github.com/egg2-code-labs/filament-typo3/security/advisories/new
+    about: Please report security vulnerabilities privately, not as a public issue.
+  - name: Question or discussion
+    url: https://github.com/egg2-code-labs/filament-typo3/discussions
+    about: Ask questions and discuss ideas in the discussions area.
