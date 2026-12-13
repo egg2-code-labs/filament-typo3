@@ -94,7 +94,7 @@ final class Node extends Component
     #[Computed]
     public function nodeActions(): array
     {
-        /** @var Resource $resource */
+        /** @var resource $resource */
         $resource = $this->resource;
         $record = $this->node;
 
@@ -108,7 +108,7 @@ final class Node extends Component
                 ->label(fn (): string|array|null => $record->hidden === false ? __('Disable') : __('Enable'))
                 ->icon(fn (): string => $record->hidden === false ? 'heroicon-o-x-circle' : 'heroicon-o-check-circle')
                 ->color('white')
-                ->action("toggleRecordHidden")
+                ->action('toggleRecordHidden'),
         ];
     }
 
@@ -122,7 +122,7 @@ final class Node extends Component
 
         if ($record->hasAttribute('hidden')) {
             $record->updateOrFail([
-                'hidden' => !$record->hidden
+                'hidden' => ! $record->hidden,
             ]);
             // TODO: depending on the view, the whole UI might need to refresh
         }
@@ -130,14 +130,14 @@ final class Node extends Component
 
     public function toggle(): void
     {
-        $isOpen = !$this->isOpen();
+        $isOpen = ! $this->isOpen();
 
         $user = auth()->user();
 
         /**
          * Delete DB entry when item is closed
          */
-        if (!$isOpen) {
+        if (! $isOpen) {
             $user->expandables()
                 ->where('expandable_type', $this->node()::class)
                 ->where('expandable_id', $this->node()->getKey())
@@ -151,7 +151,7 @@ final class Node extends Component
             $attributesAndValues = [
                 'expandable_type' => $this->node()::class,
                 'expandable_id' => $this->node()->getKey(),
-                'user_id' => $user->id
+                'user_id' => $user->id,
             ];
             $user->expandables()
                 ->updateOrCreate(
@@ -170,7 +170,7 @@ final class Node extends Component
     #[Renderless]
     public function onIconClick(): void
     {
-        $this->dispatch("tree-node-icon-clicked", data: $this->getEventData());
+        $this->dispatch('tree-node-icon-clicked', data: $this->getEventData());
     }
 
     private function getEventData(): array

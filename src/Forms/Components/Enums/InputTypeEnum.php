@@ -34,7 +34,7 @@ enum InputTypeEnum: string
         return collect([
             self::CHECKBOX,
             self::RADIO,
-            self::SELECT
+            self::SELECT,
         ]);
     }
 
@@ -54,7 +54,7 @@ enum InputTypeEnum: string
             self::TEL,
             self::TEXT,
             self::TIME,
-            self::TEXTAREA
+            self::TEXTAREA,
         ]);
     }
 }

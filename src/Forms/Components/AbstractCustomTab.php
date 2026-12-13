@@ -40,8 +40,7 @@ abstract class AbstractCustomTab extends Tab
     /**
      * Add fields to the list of excluded fields
      *
-     * @param Closure|array<BackedEnum|string> $exclude List of fields to exclude in this view
-     *
+     * @param  Closure|array<BackedEnum|string>  $exclude  List of fields to exclude in this view
      * @return $this
      */
     final public function exclude(array|Closure $exclude): static

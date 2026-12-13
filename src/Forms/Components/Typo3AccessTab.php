@@ -49,7 +49,7 @@ final class Typo3AccessTab extends AbstractCustomTab
                         ->helperText('When enabled, the element will not be displayed in navigations.')
                         ->default(false)
                         ->hidden(fn (): bool => $this->isFieldHidden(FieldsEnum::NAV_HIDE))
-                        ->columnSpan(1)
+                        ->columnSpan(1),
                 ])
                 ->columns(2),
             Section::make(FieldsEnum::SECTION_DATES->value)
@@ -78,7 +78,7 @@ final class Typo3AccessTab extends AbstractCustomTab
 
     protected function evaluateEnum(BackedEnum|string $fieldName): BackedEnum
     {
-        if (!$fieldName instanceof FieldsEnum) {
+        if (! $fieldName instanceof FieldsEnum) {
             return FieldsEnum::from($fieldName);
         }
 

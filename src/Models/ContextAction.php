@@ -6,6 +6,4 @@ namespace Egg2CodeLabs\FilamentTypo3\Models;
 
 use Filament\Actions\Action;
 
-final class ContextAction extends Action
-{
-}
+final class ContextAction extends Action {}

@@ -22,7 +22,7 @@ trait CollectableEnumTrait
         return static::collect()
             ->mapWithKeys(
                 fn (BackedEnum $value): array => [
-                    $value->name => $value->value
+                    $value->name => $value->value,
                 ]
             );
     }

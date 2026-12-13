@@ -33,7 +33,7 @@ trait Typo3FactoryStatesTrait
         return $this->state(fn (array $attributes): array => [
             'hidden' => false,
             'starttime' => null,
-            'endtime' => Date::now()->subWeek()
+            'endtime' => Date::now()->subWeek(),
         ]);
     }
 
@@ -43,7 +43,7 @@ trait Typo3FactoryStatesTrait
         return $this->state(fn (array $attributes): array => [
             'hidden' => false,
             'starttime' => Date::now()->addWeek(),
-            'endtime' => null
+            'endtime' => null,
         ]);
     }
 }

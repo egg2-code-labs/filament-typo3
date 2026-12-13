@@ -12,7 +12,7 @@ final class BlueprintMixin
     public function typo3Access(): Closure
     {
         /**
-         * @param array<string|Typo3AccessTabFieldsEnum> $exclude
+         * @param  array<string|Typo3AccessTabFieldsEnum>  $exclude
          */
         return function (array $exclude = []): void {
             $exclude = collect($exclude)

@@ -33,8 +33,7 @@ final class ShowHideBulkAction extends BulkAction
             });
     }
 
-
-    public static function make(null|string $name = null): static
+    public static function make(?string $name = null): static
     {
         return parent::make($name);
     }
@@ -64,7 +63,7 @@ final class ShowHideBulkAction extends BulkAction
         }
 
         if (is_bool($showOrHide)) {
-            $showOrHide = ShowHideBulkActionEnum::from((int)$showOrHide);
+            $showOrHide = ShowHideBulkActionEnum::from((int) $showOrHide);
         }
 
         $this->showOrHide = $showOrHide;

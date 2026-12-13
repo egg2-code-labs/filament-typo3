@@ -25,7 +25,7 @@ final class OpenUrlAction extends Action
             ));
     }
 
-    public static function make(null|string $name = 'Open'): static
+    public static function make(?string $name = 'Open'): static
     {
         return parent::make($name);
     }
@@ -35,7 +35,7 @@ final class OpenUrlAction extends Action
      */
     public function target(AnchorTargetEnum|string $target): static
     {
-        if (!$target instanceof AnchorTargetEnum) {
+        if (! $target instanceof AnchorTargetEnum) {
             $target = AnchorTargetEnum::from($target);
         }
 
