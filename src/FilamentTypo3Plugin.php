@@ -65,16 +65,14 @@ final class FilamentTypo3Plugin implements Plugin
     /**
      * Boot the plugin.
      *
-     * @param Panel $panel The Filament panel instance.
+     * @param  Panel  $panel  The Filament panel instance.
      */
-    public function boot(Panel $panel): void
-    {
-    }
+    public function boot(Panel $panel): void {}
 
     /**
      * Register the plugin.
      *
-     * @param Panel $panel The Filament panel instance.
+     * @param  Panel  $panel  The Filament panel instance.
      */
     public function register(Panel $panel): void
     {

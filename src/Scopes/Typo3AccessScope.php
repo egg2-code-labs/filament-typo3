@@ -13,14 +13,14 @@ use Illuminate\Support\Collection;
 final readonly class Typo3AccessScope implements Scope
 {
     /**
-     * @param Collection<Typo3AccessTabFieldsEnum> $disabledFields
+     * @param  Collection<Typo3AccessTabFieldsEnum>  $disabledFields
      */
     private Collection $disabledFields;
 
     private bool $sorting;
 
     /**
-     * @param array<Typo3AccessTabFieldsEnum>|Collection<Typo3AccessTabFieldsEnum> $disabledFields
+     * @param  array<Typo3AccessTabFieldsEnum>|Collection<Typo3AccessTabFieldsEnum>  $disabledFields
      */
     public function __construct(array|Collection $disabledFields = [], bool $sorting = true)
     {

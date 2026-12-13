@@ -21,7 +21,7 @@ final class NodeTree
 
     protected string|Closure|null $model = null;
 
-    public function __construct(null|string $title = null, null|string $description = null, null|string $model = null)
+    public function __construct(?string $title = null, ?string $description = null, ?string $model = null)
     {
         $this->title = $title;
         $this->description = $description;
@@ -37,7 +37,7 @@ final class NodeTree
         );
     }
 
-    public function getTitle(): null|string
+    public function getTitle(): ?string
     {
         return $this->evaluate($this->title);
     }
@@ -52,7 +52,7 @@ final class NodeTree
         return $this;
     }
 
-    public function getDescription(): null|string
+    public function getDescription(): ?string
     {
         return $this->evaluate($this->description);
     }
@@ -92,7 +92,7 @@ final class NodeTree
 
         return $model::query()
             ->withoutGlobalScopes([
-                Typo3AccessScope::class
+                Typo3AccessScope::class,
             ])
             ->select(['id'])
             ->where('pid', 0)

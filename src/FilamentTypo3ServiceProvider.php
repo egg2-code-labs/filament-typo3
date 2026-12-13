@@ -17,8 +17,6 @@ use Spatie\LaravelPackageTools\PackageServiceProvider;
 
 /**
  * Class FilamentTypo3ServiceProvider
- *
- * @package Egg2CodeLabs\FilamentTypo3
  */
 final class FilamentTypo3ServiceProvider extends PackageServiceProvider
 {
@@ -55,7 +53,7 @@ final class FilamentTypo3ServiceProvider extends PackageServiceProvider
             assets: [
                 Css::make(
                     id: 'filament-typo3',
-                    path: __DIR__ . '/../resources/dist/plugin.css'
+                    path: __DIR__.'/../resources/dist/plugin.css'
                 ),
             ],
             package: 'egg2-code-labs/filament-typo3'
@@ -69,7 +67,7 @@ final class FilamentTypo3ServiceProvider extends PackageServiceProvider
      */
     public function packageBooted(): void
     {
-        Blueprint::mixin(new BlueprintMixin());
+        Blueprint::mixin(new BlueprintMixin);
     }
 
     public function bootingPackage(): void

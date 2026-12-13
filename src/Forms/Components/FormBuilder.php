@@ -14,6 +14,7 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Components\Fieldset;
+use Filament\Schemas\Schema;
 
 /**
  * TODO: it would be really handy to define an object that represents an input
@@ -42,7 +43,7 @@ final class FormBuilder extends Builder
                             ->options(
                                 InputTypeEnum::inputs()->mapWithKeys(
                                     fn (InputTypeEnum $type): array => [
-                                        $type->name => $type->value
+                                        $type->name => $type->value,
                                     ]
                                 )
                             ),
@@ -50,7 +51,7 @@ final class FormBuilder extends Builder
                         TextInput::make('value'),
                     ])
                 )
-                ->label(fn (null|array $state): null|string => $state['name'] ?? null)
+                ->label(fn (?array $state): ?string => $state['name'] ?? null)
                 ->columns(2),
             /**
              * SELECT, CHECKBOX, RADIO
@@ -63,17 +64,17 @@ final class FormBuilder extends Builder
                             ->options(
                                 InputTypeEnum::choices()->mapWithKeys(
                                     fn (InputTypeEnum $type): array => [
-                                        $type->name => $type->value
+                                        $type->name => $type->value,
                                     ]
                                 )
                             ),
                         Textarea::make('options')
                             ->rows(5)
                             ->hint(__('One option per line in the format: value|Label'))
-                            ->placeholder(__("Example:\nvalue1|Option 1\nvalue2|Option 2"))
+                            ->placeholder(__("Example:\nvalue1|Option 1\nvalue2|Option 2")),
                     ])
                 )
-                ->label(fn (null|array $state): null|string => $state['name'] ?? null)
+                ->label(fn (?array $state): ?string => $state['name'] ?? null)
                 ->columns(2),
         ]);
     }
@@ -81,7 +82,7 @@ final class FormBuilder extends Builder
     /**
      * @throws Exception
      */
-    public function schema(array|Closure $components): static
+    public function schema(array|Schema|Closure $components): static
     {
         throw new Exception('This method is not supported on the FormBuilder');
     }
@@ -93,6 +94,7 @@ final class FormBuilder extends Builder
     {
         throw new Exception('This method is not supported on the FormBuilder');
     }
+
     private function buildBlockSchema(array|Closure $fields): array
     {
         return [
@@ -118,7 +120,7 @@ final class FormBuilder extends Builder
             Fieldset::make(__('Type specific fields'))
                 ->columns(1)
                 ->columnSpan(1)
-                ->schema($fields)
+                ->schema($fields),
         ];
     }
 }

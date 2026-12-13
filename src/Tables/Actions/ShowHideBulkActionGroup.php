@@ -15,9 +15,10 @@ final class ShowHideBulkActionGroup extends BulkActionGroup
         $this->label('Show / Hide');
         $this->actions([
             ShowHideBulkAction::make('Hide')->hide(),
-            ShowHideBulkAction::make('Show')->show()
+            ShowHideBulkAction::make('Show')->show(),
         ]);
     }
+
     public static function make(array $actions = []): static
     {
         return parent::make($actions);

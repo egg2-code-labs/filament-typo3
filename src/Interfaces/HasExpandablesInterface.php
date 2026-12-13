@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 interface HasExpandablesInterface
 {
     public static function getFilamentResource(): string;
+
     public function parent(): BelongsTo;
 
     public function children(): HasMany;

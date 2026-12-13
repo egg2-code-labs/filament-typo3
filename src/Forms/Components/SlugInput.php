@@ -34,7 +34,7 @@ final class SlugInput extends TextInput
 
         $this
             ->unique(ignoreRecord: true)
-            ->prefix(config('app.url') . '/')
+            ->prefix(config('app.url').'/')
             ->suffixAction(
                 Action::make('refreshSlugs')
                     ->icon('heroicon-o-arrow-path')
@@ -56,7 +56,7 @@ final class SlugInput extends TextInput
             ->alphaDash();
     }
 
-    public static function make(string|null $name = 'slug'): static
+    public static function make(?string $name = 'slug'): static
     {
         return parent::make($name);
     }
@@ -66,7 +66,7 @@ final class SlugInput extends TextInput
      */
     public static function getSlugHandlerFunction(): Closure
     {
-        return function (Get $get, Set $set, null|string $state, string $column = 'slug'): string {
+        return function (Get $get, Set $set, ?string $state, string $column = 'slug'): string {
             if (empty($get($column))) {
                 $set($column, Str::slug($state));
             }

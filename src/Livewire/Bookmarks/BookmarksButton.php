@@ -105,7 +105,7 @@ final class BookmarksButton extends Component
     public function render(): View
     {
         return view('filament-typo3::livewire.bookmarks.bookmarks-button', [
-            'user' => auth()->user()
+            'user' => auth()->user(),
         ]);
     }
 }

@@ -41,6 +41,7 @@ trait HasPageTree
      * Return view used in sidebar proxy
      *
      * @return string \Filament\Pages\Page View to be included
+     *
      * @throws Exception
      */
     public function getIncludedSidebarView(): string

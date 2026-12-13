@@ -25,16 +25,14 @@ final class ActiveToggleColumn extends ToggleColumn
             ->updateStateUsing(
                 callback: function ($record, $state): void {
                     $record->update([
-                        $this->getName() => $state !== true // Invert the toggle column value for better UX
+                        $this->getName() => $state !== true, // Invert the toggle column value for better UX
                     ]);
                 }
             )
             ->sortable();
     }
-    /**
-     * @param string $name
-     */
-    public static function make(string|null $name = 'hidden'): static
+
+    public static function make(?string $name = 'hidden'): static
     {
         return parent::make($name);
     }

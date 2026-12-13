@@ -24,19 +24,19 @@ final class FormField
 {
     public InputTypeEnum $type;
 
-    public null|string $name;
+    public ?string $name;
 
-    public null|string $label;
+    public ?string $label;
 
-    public null|string $hint;
+    public ?string $hint;
 
     public bool $required;
 
-    public null|string $placeholder;
+    public ?string $placeholder;
 
-    public null|string $value;
+    public ?string $value;
 
-    public null|Collection $options = null;
+    public ?Collection $options = null;
 
     public function __construct(array $formBuilderData)
     {
@@ -93,7 +93,7 @@ final class FormField
         return $field;
     }
 
-    private function setOptions(null|string $options): void
+    private function setOptions(?string $options): void
     {
         if (empty($options)) {
             return;

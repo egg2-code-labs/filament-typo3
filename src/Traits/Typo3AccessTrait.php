@@ -12,35 +12,35 @@ trait Typo3AccessTrait
 {
     public function isDisabledSchedule(): bool
     {
-        return !$this->isEnabledSchedule();
+        return ! $this->isEnabledSchedule();
     }
 
     public function isEnabledSchedule(): bool
     {
         if (
-            !$this->hasSchemaColumnCached(Typo3AccessTabFieldsEnum::STARTTIME->value)
-            || !$this->hasSchemaColumnCached(Typo3AccessTabFieldsEnum::ENDTIME->value)
+            ! $this->hasSchemaColumnCached(Typo3AccessTabFieldsEnum::STARTTIME->value)
+            || ! $this->hasSchemaColumnCached(Typo3AccessTabFieldsEnum::ENDTIME->value)
         ) {
             return false;
         }
 
-        if (!empty($this->starttime) && !empty($this->endtime)) {
+        if (! empty($this->starttime) && ! empty($this->endtime)) {
             return now()->betweenIncluded(
                 date1: $this->starttime,
                 date2: $this->endtime,
             );
         }
 
-        if (!empty($this->starttime) && now()->isBefore($this->starttime)) {
+        if (! empty($this->starttime) && now()->isBefore($this->starttime)) {
             return false;
         }
 
-        return !(!empty($this->endtime) && now()->isAfter($this->endtime));
+        return ! (! empty($this->endtime) && now()->isAfter($this->endtime));
     }
 
     public function isDisabled(): bool
     {
-        return !$this->isEnabled();
+        return ! $this->isEnabled();
     }
 
     public function isEnabled(): bool
@@ -52,17 +52,17 @@ trait Typo3AccessTrait
         return $this->isEnabledSchedule();
     }
 
-    public function isHidden(string|null $hiddenColumn = null): bool
+    public function isHidden(?string $hiddenColumn = null): bool
     {
         if (empty($hiddenColumn)) {
             $hiddenColumn = Typo3AccessTabFieldsEnum::HIDDEN->value;
         }
 
-        if (!$this->hasSchemaColumnCached($hiddenColumn)) {
+        if (! $this->hasSchemaColumnCached($hiddenColumn)) {
             return false;
         }
 
-        return (bool)$this->getAttribute($hiddenColumn);
+        return (bool) $this->getAttribute($hiddenColumn);
     }
 
     private function hasSchemaColumn(string $column): bool

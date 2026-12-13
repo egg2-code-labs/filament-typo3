@@ -5,15 +5,17 @@ declare(strict_types=1);
 namespace Egg2CodeLabs\FilamentTypo3\Forms\Components;
 
 use BackedEnum;
+use Closure;
 use Egg2CodeLabs\FilamentTypo3\Forms\Components\Enums\Typo3SeoTabFieldsEnum as FieldsEnum;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Illuminate\Contracts\Support\Htmlable;
 
 final class Typo3SeoTab extends AbstractCustomTab
 {
     protected int $_columns = 1;
 
-    public static function make(string $label = 'SEO'): static
+    public static function make(string|Htmlable|Closure|null $label = 'SEO'): static
     {
         return parent::make($label);
     }
@@ -38,13 +40,13 @@ final class Typo3SeoTab extends AbstractCustomTab
                 ->hidden(fn (): bool => $this->isFieldHidden(FieldsEnum::META_DESCRIPTION)),
             TextInput::make(FieldsEnum::META_KEYWORDS->value)
                 ->string()
-                ->hidden(fn (): bool => $this->isFieldHidden(FieldsEnum::META_KEYWORDS))
+                ->hidden(fn (): bool => $this->isFieldHidden(FieldsEnum::META_KEYWORDS)),
         ];
     }
 
     protected function evaluateEnum(BackedEnum|string $fieldName): BackedEnum
     {
-        if (!$fieldName instanceof FieldsEnum) {
+        if (! $fieldName instanceof FieldsEnum) {
             return FieldsEnum::from($fieldName);
         }
 

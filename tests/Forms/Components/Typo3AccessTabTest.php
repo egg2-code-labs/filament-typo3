@@ -2,10 +2,6 @@
 
 declare(strict_types=1);
 
-it('accepts a label', function (): void {
+it('accepts a label', function (): void {})->todo();
 
-})->todo();
-
-it('accepts exclude fields', function (): void {
-
-})->todo();
+it('accepts exclude fields', function (): void {})->todo();

@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 use Egg2CodeLabs\FilamentTypo3\Traits\HasBookmarksTrait;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Schema;
 
 uses(RefreshDatabase::class);
 
@@ -22,7 +24,7 @@ final class BookmarksTestUser extends Model
 
 beforeEach(function (): void {
     // Create the users table with a bookmarks column for testing
-    Illuminate\Support\Facades\Schema::create('users', function (Illuminate\Database\Schema\Blueprint $table): void {
+    Schema::create('users', function (Blueprint $table): void {
         $table->id();
         $table->string('name')->default('Test User');
         $table->string('email')->default('test@example.com');
@@ -33,11 +35,11 @@ beforeEach(function (): void {
 });
 
 afterEach(function (): void {
-    Illuminate\Support\Facades\Schema::dropIfExists('users');
+    Schema::dropIfExists('users');
 });
 
 it('initializes bookmarks cast automatically', function (): void {
-    $user = new BookmarksTestUser();
+    $user = new BookmarksTestUser;
     expect($user->getCasts())->toHaveKey('bookmarks');
 });
 

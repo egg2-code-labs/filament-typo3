@@ -5,9 +5,10 @@ declare(strict_types=1);
 namespace Egg2CodeLabs\FilamentTypo3\Tests;
 
 use Egg2CodeLabs\FilamentTypo3\FilamentTypo3ServiceProvider;
+use Livewire\LivewireServiceProvider;
 use Orchestra\Testbench\TestCase as Orchestra;
 
-final class TestCase extends Orchestra
+class TestCase extends Orchestra
 {
     protected function setUp(): void
     {
@@ -17,6 +18,7 @@ final class TestCase extends Orchestra
         //            fn (string $modelName) => 'VendorName\\Skeleton\\Database\\Factories\\'.class_basename($modelName).'Factory'
         //        );
     }
+
     public function getEnvironmentSetUp($app): void
     {
         config()->set('database.default', 'testing');
@@ -30,6 +32,7 @@ final class TestCase extends Orchestra
     protected function getPackageProviders($app)
     {
         return [
+            LivewireServiceProvider::class,
             FilamentTypo3ServiceProvider::class,
         ];
     }

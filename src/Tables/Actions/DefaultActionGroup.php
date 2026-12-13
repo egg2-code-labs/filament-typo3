@@ -57,7 +57,8 @@ final class DefaultActionGroup extends ActionGroup
     }
 
     /**
-     * @param array<StaticAction | ActionGroup> $actions
+     * @param  array<StaticAction | ActionGroup>  $actions
+     *
      * @throws Exception
      */
     public function actions(array $actions): static
@@ -71,8 +72,9 @@ final class DefaultActionGroup extends ActionGroup
     }
 
     /**
-     * @param array<StaticAction | ActionGroup> $actions
+     * @param  array<StaticAction | ActionGroup>  $actions
      * @return $this
+     *
      * @throws Exception
      */
     public function addActions(array $actions): static
@@ -96,5 +98,4 @@ final class DefaultActionGroup extends ActionGroup
 
         return $this;
     }
-
 }

@@ -51,6 +51,7 @@ trait HasBookmarksTrait
     {
         return array_key_exists($url, $this->getBookmarks());
     }
+
     /**
      * Initialize the trait and add the bookmarks cast.
      */
