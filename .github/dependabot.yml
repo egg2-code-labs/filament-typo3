@@ -1,11 +1,5 @@
 version: 2
 updates:
-    automerge_updates:
-      allowed_updates:
-        - match:
-            update_types:
-              - "semver:patch"
-      require_code_owner_reviews: false
   - package-ecosystem: composer
     directory: "/"
     schedule:
