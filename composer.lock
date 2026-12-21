@@ -844,16 +844,16 @@
         },
         {
             "name": "discoverydesign/filament-gaze",
-            "version": "2.2.1",
+            "version": "2.3.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/discoverydesign/filament-gaze.git",
-                "reference": "6f1fa4b73007cefd0af71477060c1cc2774e57db"
+                "reference": "44d56c9a3d9640a0d82797128ed10654c52cb1d4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/discoverydesign/filament-gaze/zipball/6f1fa4b73007cefd0af71477060c1cc2774e57db",
-                "reference": "6f1fa4b73007cefd0af71477060c1cc2774e57db",
+                "url": "https://api.github.com/repos/discoverydesign/filament-gaze/zipball/44d56c9a3d9640a0d82797128ed10654c52cb1d4",
+                "reference": "44d56c9a3d9640a0d82797128ed10654c52cb1d4",
                 "shasum": ""
             },
             "require": {
@@ -885,9 +885,9 @@
             "description": "See who's viewing a resource in Filament PHP.",
             "support": {
                 "issues": "https://github.com/discoverydesign/filament-gaze/issues",
-                "source": "https://github.com/discoverydesign/filament-gaze/tree/2.2.1"
+                "source": "https://github.com/discoverydesign/filament-gaze/tree/2.3.1"
             },
-            "time": "2026-07-28T09:46:02+00:00"
+            "time": "2026-12-14T09:03:37+00:00"
         },
         {
             "name": "doctrine/inflector",
