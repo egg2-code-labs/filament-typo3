@@ -18,9 +18,10 @@ jobs:
         with:
           github-token: "${{ secrets.GITHUB_TOKEN }}"
       - name: Install GitHub CLI
-        uses: cli/setup-gh@v2
+        uses: actions4gh/setup-gh@v1.0.2
         with:
-          version: v2.108.0
+          gh-version: v2.108.0
+          token: ''
       - name: Enable auto-merge for patch updates
         if: steps.metadata.outputs.update-type == 'version-update:semver-patch'
         run: gh pr merge --auto --squash "$PR_URL"
